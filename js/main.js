@@ -49,7 +49,7 @@ $$('svg[data-laurel]').forEach(laurel);
 function brillar(el) { if (!el) return; el.classList.remove('brilla'); void el.offsetWidth; el.classList.add('brilla'); }
 
 /* ---------- 2. intro → la lupa ---------- */
-function abrir() { H.classList.add('listo'); }
+function abrir() { H.classList.add('listo'); setTimeout(() => H.classList.remove('con-intro'), 50); }
 const intro = $('.intro');
 $$('.ln').forEach((l, i) => l.style.setProperty('--d', i));
 if (H.classList.contains('con-intro') && intro) {
@@ -87,13 +87,13 @@ $$('.rv, .platos').forEach(el => vio.observe(el));
 
 /* ---------- 3. la vitrina con lupa ---------- */
 const PIEZAS = [
-  { id: 'generosa', cat: 'Petit gâteau', n: 'Generosa', d: 'Brownie, avellanas caramelizadas, caramelo salado y mousse de chocolate.', p: 18500 },
-  { id: 'lemoncello', cat: 'Petit gâteau', n: 'Lemoncello', d: 'Dacquoise de avellanas, confit de limón, gianduja y mousseline de limón.', p: 18500 },
-  { id: 'citron', cat: 'Tartelette', n: 'Citron', d: 'Masa sucrée, crema de almendras, crema de limón, confit de limón y lima.', p: 13000 },
+  { id: 'generosa', cat: 'Petit gâteau', n: 'Generosa', d: 'Brownie, avellanas caramelizadas y mousse de chocolate.', p: 18500 },
+  { id: 'lemoncello', cat: 'Petit gâteau', n: 'Lemoncello', d: 'Dacquoise de avellanas, gianduja y mousseline de limón.', p: 18500 },
+  { id: 'citron', cat: 'Tartelette', n: 'Citron', d: 'Masa sucrée, crema de almendras y crema de limón.', p: 13000 },
   { id: 'cheesecake-choco', cat: 'Petit gâteau', n: 'Cheesecake de chocolate', d: 'Cheesecake de chocolate con confitura de naranjas.', p: 16000 },
   { id: 'macarons', cat: 'Macarons', n: 'Macarons', d: 'Frambuesa, vainilla, limón y chocolate.', p: 5000 },
   { id: 'cheesecake', cat: 'Petit gâteau', n: 'Cheesecake', d: 'Base de masa sucrée con confitura de frambuesas.', p: 14500 },
-  { id: 'kouign-amann', cat: 'Viennoiserie · fin de semana', n: 'Kouign-amann', d: 'De Bretaña: masa laminada, manteca y azúcar que se carameliza en el horno.', p: 4500 },
+  { id: 'kouign-amann', cat: 'Viennoiserie · fin de semana', n: 'Kouign-amann', d: 'Masa laminada de Bretaña con azúcar caramelizada.', p: 4500 },
   { id: 'caramel-crumble', cat: 'Tartelette', n: 'Caramel crumble', d: 'Masa sucrée, praliné, caramelo salado y crumble.', p: 13000 },
   { id: 'madeleines', cat: 'Madeleines', n: 'Madeleine trío', d: 'Vainilla, limón y chocolate rocher.', p: 7500 },
 ];
@@ -285,8 +285,8 @@ function bloquear(on) {
   else { document.body.style.cssText = ''; H.style.scrollBehavior = 'auto'; scrollTo(0, scrollGuardado); H.style.scrollBehavior = ''; }
 }
 const pop = $('#pop-encargo');
-function abrirEncargo() { pop.hidden = false; bloquear(true); setTimeout(() => $('.pop-x', pop).focus(), 50); }
-function cerrarEncargo() { if (pop.hidden) return; pop.hidden = true; bloquear(false); }
+function abrirEncargo() { pop.hidden = false; H.classList.add('pop-abierto'); bloquear(true); setTimeout(() => $('.pop-x', pop).focus(), 50); }
+function cerrarEncargo() { if (pop.hidden) return; pop.hidden = true; H.classList.remove('pop-abierto'); bloquear(false); }
 $$('[data-abrir="encargo"]').forEach(b => b.addEventListener('click', abrirEncargo));
 $$('[data-cerrar]', pop).forEach(b => b.addEventListener('click', cerrarEncargo));
 addEventListener('keydown', e => { if (e.key === 'Escape') cerrarEncargo(); });
@@ -315,26 +315,42 @@ function vestirCarta(el, cats) {
   }
   paginar(el);
 }
-/* cada sección se muestra en hojas de alto fijo: 5 platos por hoja en el celu, 10 en la compu */
-const porHoja = () => celu() ? 5 : 10;
+/* cada sección se muestra en hojas de alto fijo: los platos se reparten según lo que entra en la hoja */
 function estadoCarta(el) {
   const tabs = $$('.kit-tab', el), i = Math.max(0, tabs.findIndex(t => t.classList.contains('is-on')));
   const panel = $$('.kit-carta__panel', el).find(p => !p.hidden) || $('.kit-carta__panel', el);
   const items = panel ? $$('.kit-item', panel) : [];
-  return { tabs, i, panel, items, paginas: Math.max(1, Math.ceil(items.length / porHoja())) };
+  return { tabs, i, panel, items };
+}
+function armarHojas(el, st) {
+  st.items.forEach(it => it.classList.remove('fuera'));
+  if (!st.panel || el.hidden) return [st.items];
+  const cab = st.panel.querySelector('.seccion-cab');
+  const tabsH = $('.kit-tabs', el)?.offsetHeight || 0, navH = $('.secc-nav', el)?.offsetHeight || 0;
+  const disponible = el.clientHeight - tabsH - navH - (cab ? cab.offsetHeight + 18 : 0) - 16;
+  const cols = getComputedStyle(st.panel).gridTemplateColumns.split(' ').length;
+  const hojas = []; let hoja = [], usado = 0;
+  for (let k = 0; k < st.items.length; k += cols) {
+    const fila = st.items.slice(k, k + cols), alto = Math.max(...fila.map(f => f.offsetHeight));
+    if (hoja.length && usado + alto > disponible) { hojas.push(hoja); hoja = []; usado = 0; }
+    hoja.push(...fila); usado += alto;
+  }
+  if (hoja.length) hojas.push(hoja);
+  return hojas;
 }
 function paginar(el) {
-  const st = estadoCarta(el);
-  el._pag = Math.min(el._pag || 0, st.paginas - 1);
-  st.items.forEach((it, k) => it.classList.toggle('fuera', Math.floor(k / porHoja()) !== el._pag));
+  const st = estadoCarta(el), hojas = armarHojas(el, st);
+  el._pag = Math.min(el._pag || 0, hojas.length - 1);
+  st.items.forEach(it => it.classList.toggle('fuera', !hojas[el._pag].includes(it)));
+  el._hojas = hojas.length;
   const [ant, sig] = $$('[data-secc]', el);
   if (ant) ant.disabled = st.i <= 0 && el._pag <= 0;
-  if (sig) sig.disabled = st.i >= st.tabs.length - 1 && el._pag >= st.paginas - 1;
-  const pag = $('.secc-pag', el); if (pag) pag.textContent = st.paginas > 1 ? `${el._pag + 1} / ${st.paginas}` : '';
+  if (sig) sig.disabled = st.i >= st.tabs.length - 1 && el._pag >= hojas.length - 1;
+  const pag = $('.secc-pag', el); if (pag) pag.textContent = hojas.length > 1 ? `${el._pag + 1} / ${hojas.length}` : '';
 }
 function pasar(el, dir) {
   const st = estadoCarta(el), pag = el._pag || 0;
-  if (dir > 0 && pag < st.paginas - 1) el._pag = pag + 1;
+  if (dir > 0 && pag < (el._hojas || 1) - 1) el._pag = pag + 1;
   else if (dir < 0 && pag > 0) el._pag = pag - 1;
   else {
     const n = st.tabs[st.i + dir]; if (!n) return;
@@ -351,6 +367,7 @@ function irPliego(id) {
   $$('.pliego-tab').forEach(b => { const on = b.dataset.pliego === id; b.classList.toggle('activo', on); b.setAttribute('aria-selected', on); });
   $$('.pliego').forEach(p => { const on = p.id === 'pl-' + id; p.hidden = !on; p.classList.toggle('activo', on); });
   const primero = $(`#pl-${id} .kit-item[data-photo]`); if (primero) mostrarFoto(primero);
+  const el = $('#pl-' + id); if (el && el.querySelector('.secc-nav')) paginar(el);
 }
 $$('.pliego-tab').forEach(b => b.addEventListener('click', () => irPliego(b.dataset.pliego)));
 $$('a[data-pliego]').forEach(a => a.addEventListener('click', () => irPliego(a.dataset.pliego)));
@@ -368,7 +385,7 @@ $('.hoja-carta').addEventListener('pointerover', e => { const it = e.target.clos
 function pintarEstado() {
   if (!kit) return;
   const e = kit.abierto(), corto = $('[data-estado]'), largo = $('[data-estado-largo]');
-  const txt = e.abierto ? `Abierto ahora · hasta las ${e.cierra} hs` : e.abre ? `Cerrado ahora · abre hoy a las ${e.abre} hs` : 'Cerrado ahora · martes a domingo de 9:00 a 20:00 hs';
+  const txt = e.abierto ? `Abierto ahora · hasta las ${e.cierra}\u00a0hs` : e.abre ? `Cerrado ahora · abre hoy a las ${e.abre}\u00a0hs` : 'Cerrado ahora · martes a domingo de 9:00 a 20:00\u00a0hs';
   if (corto) corto.textContent = txt;
   if (largo) largo.textContent = txt;
 }
@@ -387,6 +404,16 @@ try {
   document.addEventListener('kit:carta', e => vestirCarta(e.detail.el, e.detail.categorias || kit.config?.carta?.categorias || []));
   $$('.pliego').forEach(el => vestirCarta(el, kit.config?.carta?.categorias || []));
   const primero = $('#pl-desayuno .kit-item[data-photo]'); if (primero) mostrarFoto(primero);
-  document.addEventListener('kit:carrito', pintarCant);
+  const caja = $('.top-link--der');
+  const pintarCaja = () => {
+    const n = kit.carrito.lineas.reduce((a, l) => a + l.cant, 0);
+    caja.querySelector('span').textContent = n ? `Tu caja · ${n}` : 'Encargar';
+    caja.dataset.caja = n ? '1' : '';
+  };
+  caja.addEventListener('click', e => { if (caja.dataset.caja) { e.stopImmediatePropagation(); kit.carrito.abrir(); } }, true);
+  document.addEventListener('kit:carrito', () => { pintarCant(); pintarCaja(); });
+  pintarCaja();
+  new IntersectionObserver(es => es.forEach(en => H.classList.toggle('en-pie', en.isIntersecting)), { threshold: .05 }).observe($('.pie'));
+  new IntersectionObserver(es => es.forEach(en => H.classList.toggle('en-carta', en.isIntersecting)), { threshold: .3 }).observe($('.hoja'));
   pintarCant(); pintarEstado(); setInterval(pintarEstado, 60000);
 } catch (err) { console.error('[generosa] kit', err); }
