@@ -112,7 +112,7 @@ addEventListener('scroll', cargarResto, { once: true, passive: true });
 let D, pw, ph, paso, M, R, cx, x = 0, idx = N;
 function medir() {
   const vh = innerHeight, vw = innerWidth;
-  D = celu() ? Math.min(vw * .78, vh * (vh < 780 ? .35 : .38), 360) : Math.min(vw * .34, vh * (vh < 760 ? .38 : .44), 450);
+  D = celu() ? Math.min(vw * .78, vh * (vh < 780 ? .34 : .38), 360) : Math.min(vw * .34, vh * (vh < 760 ? .38 : .44), 450);
   D = Math.round(Math.max(240, D));
   pw = Math.round(D * (celu() ? .3 : .33)); ph = Math.round(pw * 1.27);
   paso = Math.round(pw * (celu() ? 1.36 : 1.5));
@@ -366,7 +366,9 @@ document.addEventListener('click', e => {
 function irPliego(id) {
   $$('.pliego-tab').forEach(b => { const on = b.dataset.pliego === id; b.classList.toggle('activo', on); b.setAttribute('aria-selected', on); });
   $$('.pliego').forEach(p => { const on = p.id === 'pl-' + id; p.hidden = !on; p.classList.toggle('activo', on); });
-  const primero = $(`#pl-${id} .kit-item[data-photo]`); if (primero) mostrarFoto(primero);
+  const primero = $(`#pl-${id} .kit-item[data-photo]`);
+  if (primero) mostrarFoto(primero);
+  else { fotoActual = 'img/h-mesa-s.webp'; hf.src = fotoActual; hfn.textContent = 'Votre table'; }
   const el = $('#pl-' + id); if (el && el.querySelector('.secc-nav')) paginar(el);
 }
 $$('.pliego-tab').forEach(b => b.addEventListener('click', () => irPliego(b.dataset.pliego)));
