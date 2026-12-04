@@ -1,0 +1,849 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+ "id": "generosa-patisserie",
+ "nombre": "Generosa Pâtisserie",
+ "pais": "AR",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "5491151330439",
+ "instagram": "generosapatisserie",
+ "prefijoPedido": "GE",
+ "supabase": {
+  "url": "",
+  "anonKey": ""
+ },
+ "marca": {
+  "logo": "img/logo.png",
+  "logoPanel": "img/logo-claro.png",
+  "logoClaro": "img/logo-claro.png",
+  "isotipo": "img/isotipo.png",
+  "favicon": "img/favicon.png",
+  "colores": {
+   "fondo": "#F7F4EE",
+   "superficie": "#FFFDF9",
+   "texto": "#2A2622",
+   "primario": "#22408F",
+   "sobrePrimario": "#FFFFFF",
+   "acento": "#B8964F",
+   "sobreAcento": "#2A2622",
+   "borde": "#E3D6B8",
+   "suave": "#5B544B"
+  },
+  "fuentes": {
+   "titulos": "'Playfair Display', Georgia, serif",
+   "texto": "'Work Sans', system-ui, sans-serif",
+   "googleFonts": "",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "recta",
+   "sombra": "suave",
+   "borde": "1px",
+   "mayusculas": false
+  }
+ },
+ "modulos": {
+  "carta": true,
+  "carrito": true,
+  "reservas": true,
+  "admin": true,
+  "cartaQR": true
+ },
+ "horarios": {
+  "lun": [],
+  "mar": [
+   [
+    "09:00",
+    "20:00"
+   ]
+  ],
+  "mie": [
+   [
+    "09:00",
+    "20:00"
+   ]
+  ],
+  "jue": [
+   [
+    "09:00",
+    "20:00"
+   ]
+  ],
+  "vie": [
+   [
+    "09:00",
+    "20:00"
+   ]
+  ],
+  "sab": [
+   [
+    "09:00",
+    "20:00"
+   ]
+  ],
+  "dom": [
+   [
+    "09:00",
+    "20:00"
+   ]
+  ]
+ },
+ "reservas": {
+  "intervaloMin": 30,
+  "duracionMin": 75,
+  "capacidad": 40,
+  "maxPersonas": 8,
+  "anticipacionMin": 60,
+  "diasAdelante": 21,
+  "ultimoTurnoMin": 60,
+  "cerrados": []
+ },
+ "pedidos": {
+  "salidas": [
+   "whatsapp",
+   "mercadopago"
+  ],
+  "tipos": [
+   "retiro"
+  ],
+  "envio": 0,
+  "minimo": 0,
+  "sinPrecio": "a_confirmar",
+  "retiroHoy": {
+   "cadaMin": 15,
+   "prepMin": 15,
+   "asap": true
+  },
+  "encargo": {
+   "anticipacionHoras": 0,
+   "diasAdelante": 14,
+   "franjas": [
+    {
+     "id": "manana",
+     "nombre": "Mañana",
+     "desde": "09:00",
+     "hasta": "13:00"
+    },
+    {
+     "id": "tarde",
+     "nombre": "Tarde",
+     "desde": "13:00",
+     "hasta": "20:00"
+    }
+   ]
+  }
+ },
+ "pagos": {
+  "mercadopago": {
+   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+   "modo": "sandbox"
+  }
+ },
+ "carta": {
+  "categorias": [
+   {
+    "id": "petit-dejeuner",
+    "nombre": "Petit-déjeuner",
+    "bajada": "Incluye infusión a elección: americano, café con leche, cortado, blend de té y un shot de jugo de naranja."
+   },
+   {
+    "id": "viennoiserie",
+    "nombre": "Viennoiserie",
+    "bajada": "Todos los días, y los especiales de fin de semana."
+   },
+   {
+    "id": "a-toute-heure",
+    "nombre": "À toute heure"
+   },
+   {
+    "id": "petits-gateaux",
+    "nombre": "Petits gâteaux"
+   },
+   {
+    "id": "tartelettes",
+    "nombre": "Tartelettes"
+   },
+   {
+    "id": "macarons",
+    "nombre": "Macarons"
+   },
+   {
+    "id": "madeleines",
+    "nombre": "Madeleines"
+   },
+   {
+    "id": "cookies",
+    "nombre": "Cookies"
+   },
+   {
+    "id": "encargos",
+    "nombre": "Para compartir · por encargo",
+    "bajada": "Con 48 hs de anticipación. Precio a confirmar por WhatsApp.",
+    "anticipacionHoras": 48
+   },
+   {
+    "id": "sin-gluten",
+    "nombre": "Sin gluten"
+   },
+   {
+    "id": "lunch",
+    "nombre": "Lunch",
+    "bajada": "Todos los días de 12:00 a 15:00 hs. Consultá por nuestras sopas."
+   },
+   {
+    "id": "brunch",
+    "nombre": "Brunch",
+    "bajada": "Sábados, domingos y feriados de 11:00 a 14:00 hs. Incluye infusión a elección."
+   },
+   {
+    "id": "cafeteria",
+    "nombre": "Cafetería",
+    "bajada": "Opcional con leche de almendras y deslactosada."
+   },
+   {
+    "id": "te",
+    "nombre": "Blends de té"
+   },
+   {
+    "id": "aperitivos",
+    "nombre": "Aperitivos"
+   },
+   {
+    "id": "sin-alcohol",
+    "nombre": "Sin alcohol"
+   }
+  ],
+  "productos": [
+   {
+    "id": "pain-co",
+    "categoria": "petit-dejeuner",
+    "nombre": "Pain & Co",
+    "precio": 20000,
+    "descripcion": "Brioche, huevos revueltos a la francesa y mousse de palta.",
+    "foto": "img/d-pain-co-s.webp"
+   },
+   {
+    "id": "le-duo",
+    "categoria": "petit-dejeuner",
+    "nombre": "Le Duo",
+    "precio": 14500,
+    "descripcion": "Dos croissants clásicos.",
+    "foto": "img/d-le-duo-s.webp"
+   },
+   {
+    "id": "el-porteno",
+    "categoria": "petit-dejeuner",
+    "nombre": "El Porteño",
+    "precio": 13000,
+    "descripcion": "Dos medialunas Generosa."
+   },
+   {
+    "id": "le-petit-panier",
+    "categoria": "petit-dejeuner",
+    "nombre": "Le Petit Panier",
+    "precio": 12000,
+    "descripcion": "Surtido de panes, queso crema y mermelada casera.",
+    "foto": "img/d-petit-panier-s.webp"
+   },
+   {
+    "id": "jambon-fromage",
+    "categoria": "petit-dejeuner",
+    "nombre": "Jambon-Fromage",
+    "precio": 15000,
+    "descripcion": "Tostado de jamón y queso en pan de miga."
+   },
+   {
+    "id": "madeleine-moment",
+    "categoria": "petit-dejeuner",
+    "nombre": "Madeleine Moment",
+    "precio": 12000,
+    "descripcion": "Trío de madeleines.",
+    "foto": "img/d-madeleine-s.webp"
+   },
+   {
+    "id": "croissant",
+    "categoria": "viennoiserie",
+    "nombre": "Croissant",
+    "precio": 5000
+   },
+   {
+    "id": "croissant-almendras",
+    "categoria": "viennoiserie",
+    "nombre": "Croissant de almendras",
+    "precio": 6200
+   },
+   {
+    "id": "pain-suisse-tradition",
+    "categoria": "viennoiserie",
+    "nombre": "Pain suisse tradition",
+    "precio": 5500
+   },
+   {
+    "id": "medialuna-generosa",
+    "categoria": "viennoiserie",
+    "nombre": "Medialuna Generosa",
+    "precio": 4000
+   },
+   {
+    "id": "pain-au-chocolat",
+    "categoria": "viennoiserie",
+    "nombre": "Pain au chocolat",
+    "precio": 6000,
+    "descripcion": "Especial de fin de semana.",
+    "foto": "img/d-pain-choco-s.webp"
+   },
+   {
+    "id": "pain-suisse-generosa",
+    "categoria": "viennoiserie",
+    "nombre": "Pain suisse Generosa",
+    "precio": 8000,
+    "descripcion": "Especial de fin de semana."
+   },
+   {
+    "id": "kouign-amann",
+    "categoria": "viennoiserie",
+    "nombre": "Kouign-amann",
+    "precio": 4500,
+    "descripcion": "Especial de fin de semana.",
+    "foto": "img/p-kouign-amann.webp"
+   },
+   {
+    "id": "danesa-del-chef",
+    "categoria": "viennoiserie",
+    "nombre": "Danesa del chef",
+    "precio": 6500,
+    "descripcion": "Especial de fin de semana."
+   },
+   {
+    "id": "french-toast",
+    "categoria": "a-toute-heure",
+    "nombre": "French toast",
+    "precio": 18000,
+    "descripcion": "Brioche, crème fraîche y caramelo líquido."
+   },
+   {
+    "id": "yogurt-granola",
+    "categoria": "a-toute-heure",
+    "nombre": "Yogurt, frutas y granola",
+    "precio": 11000,
+    "descripcion": "Con confitura de estación."
+   },
+   {
+    "id": "tostado-jyq",
+    "categoria": "a-toute-heure",
+    "nombre": "Tostado de jamón y queso",
+    "precio": 11000
+   },
+   {
+    "id": "croque-monsieur",
+    "categoria": "a-toute-heure",
+    "nombre": "Croque monsieur",
+    "precio": 18000,
+    "descripcion": "Jamón cocido, queso danbo y salsa bechamel."
+   },
+   {
+    "id": "croque-madame",
+    "categoria": "a-toute-heure",
+    "nombre": "Croque madame",
+    "precio": 19500,
+    "descripcion": "Jamón cocido, queso danbo, salsa bechamel y huevo."
+   },
+   {
+    "id": "trenzado-crudo",
+    "categoria": "a-toute-heure",
+    "nombre": "Trenzado de jamón crudo",
+    "precio": 19000,
+    "descripcion": "Mozzarella, mousse de palta y rúcula."
+   },
+   {
+    "id": "brioche-jyq",
+    "categoria": "a-toute-heure",
+    "nombre": "Brioche de jamón y queso",
+    "precio": 11000,
+    "descripcion": "Queso crema, tomates confitados y pickles."
+   },
+   {
+    "id": "bun-pollo",
+    "categoria": "a-toute-heure",
+    "nombre": "Bun de pollo",
+    "precio": 21000,
+    "descripcion": "Salsa Caesar, tomate, lechuga y pickle de cebolla. Con chips."
+   },
+   {
+    "id": "tuna-melt",
+    "categoria": "a-toute-heure",
+    "nombre": "Tuna melt",
+    "precio": 23000,
+    "descripcion": "Pan de miga, mousse de atún, fontina, tomate cherry y pickle de rabanito. Con chips."
+   },
+   {
+    "id": "generosa",
+    "categoria": "petits-gateaux",
+    "nombre": "Generosa",
+    "precio": 18500,
+    "descripcion": "Brownie, avellanas caramelizadas, caramelo salado y mousse de chocolate.",
+    "foto": "img/p-generosa.webp",
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "lemoncello",
+    "categoria": "petits-gateaux",
+    "nombre": "Lemoncello",
+    "precio": 18500,
+    "descripcion": "Dacquoise de avellanas, confit de limón, gianduja y mousseline de limón.",
+    "foto": "img/p-lemoncello.webp"
+   },
+   {
+    "id": "tres-mousses",
+    "categoria": "petits-gateaux",
+    "nombre": "Tres mousses",
+    "precio": 16000,
+    "descripcion": "Financier de avellanas, streusel y mousse de tres chocolates."
+   },
+   {
+    "id": "cheesecake",
+    "categoria": "petits-gateaux",
+    "nombre": "Cheesecake",
+    "precio": 14500,
+    "descripcion": "Base de masa sucrée con confitura de frambuesas.",
+    "foto": "img/p-cheesecake.webp"
+   },
+   {
+    "id": "cheesecake-choco",
+    "categoria": "petits-gateaux",
+    "nombre": "Cheesecake de chocolate",
+    "precio": 16000,
+    "descripcion": "Con confitura de naranjas.",
+    "foto": "img/p-cheesecake-choco.webp"
+   },
+   {
+    "id": "tarte-tatin",
+    "categoria": "tartelettes",
+    "nombre": "Tarte tatin de manzanas",
+    "precio": 15000,
+    "descripcion": "Masa sucrée, crema de avellanas, confitura de manzanas, manzanas cocidas en caramelo al estilo Tatin y crema suave de limón."
+   },
+   {
+    "id": "citron",
+    "categoria": "tartelettes",
+    "nombre": "Citron",
+    "precio": 13000,
+    "descripcion": "Masa sucrée, crema de almendras, crema de limón, confit de limón y lima.",
+    "foto": "img/p-citron.webp"
+   },
+   {
+    "id": "caramel-crumble",
+    "categoria": "tartelettes",
+    "nombre": "Caramel crumble",
+    "precio": 13000,
+    "descripcion": "Masa sucrée, praliné, caramelo salado y crumble.",
+    "foto": "img/p-caramel-crumble.webp"
+   },
+   {
+    "id": "macarons",
+    "categoria": "macarons",
+    "nombre": "Macarons",
+    "precio": 5000,
+    "descripcion": "Frambuesa, vainilla, limón y chocolate.",
+    "foto": "img/p-macarons.webp",
+    "opciones": [
+     {
+      "id": "sabor",
+      "nombre": "Sabor",
+      "valores": [
+       {
+        "id": "frambuesa",
+        "nombre": "Frambuesa"
+       },
+       {
+        "id": "vainilla",
+        "nombre": "Vainilla"
+       },
+       {
+        "id": "limon",
+        "nombre": "Limón"
+       },
+       {
+        "id": "chocolate",
+        "nombre": "Chocolate"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "madeleine-vainilla",
+    "categoria": "madeleines",
+    "nombre": "Madeleine de vainilla",
+    "precio": 2500
+   },
+   {
+    "id": "madeleine-limon",
+    "categoria": "madeleines",
+    "nombre": "Madeleine de limón",
+    "precio": 2700
+   },
+   {
+    "id": "madeleine-rocher",
+    "categoria": "madeleines",
+    "nombre": "Madeleine chocolate rocher",
+    "precio": 2900
+   },
+   {
+    "id": "madeleines",
+    "categoria": "madeleines",
+    "nombre": "Madeleine trío",
+    "precio": 7500,
+    "descripcion": "Vainilla, limón y chocolate rocher.",
+    "foto": "img/p-madeleines.webp"
+   },
+   {
+    "id": "cookie-generosa",
+    "categoria": "cookies",
+    "nombre": "Generosa chocolate",
+    "precio": 9000
+   },
+   {
+    "id": "diamants",
+    "categoria": "cookies",
+    "nombre": "Diamants (180 g)",
+    "precio": 6000
+   },
+   {
+    "id": "especiadas",
+    "categoria": "cookies",
+    "nombre": "Especiadas (180 g)",
+    "precio": 6000
+   },
+   {
+    "id": "spritz",
+    "categoria": "cookies",
+    "nombre": "Spritz (180 g)",
+    "precio": 8000
+   },
+   {
+    "id": "torta-chocolate",
+    "categoria": "encargos",
+    "nombre": "Torta de chocolate en capas",
+    "precio": null,
+    "descripcion": "Para compartir y convertir el final de la mesa en un momento especial.",
+    "foto": "img/t-torta-choco-s.webp"
+   },
+   {
+    "id": "jardin-de-the",
+    "categoria": "encargos",
+    "nombre": "Jardín de Thé",
+    "precio": null,
+    "descripcion": "Té Earl Grey, té María y corazón de frambuesa. La especialidad del Día de la Madre.",
+    "foto": "img/t-torta-s.webp"
+   },
+   {
+    "id": "sg-tostado",
+    "categoria": "sin-gluten",
+    "nombre": "Tostado de jamón y queso",
+    "precio": 13000,
+    "descripcion": "Con harina de trigo sarraceno."
+   },
+   {
+    "id": "sg-toston",
+    "categoria": "sin-gluten",
+    "nombre": "Tostón de jamón crudo",
+    "precio": 16000,
+    "descripcion": "Mousse de palta, mozzarella y rúcula."
+   },
+   {
+    "id": "sg-tartine",
+    "categoria": "sin-gluten",
+    "nombre": "Tartine verte",
+    "precio": 19000,
+    "descripcion": "Huevos revueltos a la francesa y mousse de palta.",
+    "foto": "img/d-tartine-s.webp"
+   },
+   {
+    "id": "ballotine",
+    "categoria": "lunch",
+    "nombre": "Ballotine de pollo rellena",
+    "precio": 32000,
+    "descripcion": "Con acompañamiento del día."
+   },
+   {
+    "id": "quiches",
+    "categoria": "lunch",
+    "nombre": "Quiches con ensalada de verdes",
+    "precio": 24500,
+    "descripcion": "Lorraine · puerros y parmesano · cebollas caramelizadas y provolone.",
+    "foto": "img/d-quiche-s.webp"
+   },
+   {
+    "id": "ensalada-generosa",
+    "categoria": "lunch",
+    "nombre": "Ensalada Generosa",
+    "precio": 24000,
+    "descripcion": "Cous cous, tomate cherry, perejil, pickle de cebolla morada, almendras y dressing de crème fraîche y remolacha."
+   },
+   {
+    "id": "ensalada-chef",
+    "categoria": "lunch",
+    "nombre": "Ensalada del chef",
+    "precio": 20000,
+    "descripcion": "Mix de verdes, atún, repollo colorado, aceitunas negras, tomates, huevo duro y vinagreta de la casa."
+   },
+   {
+    "id": "baguette-parisienne",
+    "categoria": "lunch",
+    "nombre": "Baguette parisienne",
+    "precio": 16900,
+    "descripcion": "Jamón cocido, queso y manteca. Con chips de papa, batata y remolacha."
+   },
+   {
+    "id": "baguette-chef",
+    "categoria": "lunch",
+    "nombre": "Baguette del chef",
+    "precio": 18000,
+    "descripcion": "Con chips de papa, batata y remolacha."
+   },
+   {
+    "id": "brunch-generosa",
+    "categoria": "brunch",
+    "nombre": "Generosa",
+    "precio": 35000,
+    "descripcion": "Huevos benedictinos con salmón ahumado y espinacas · gâteau basque.",
+    "foto": "img/d-brunch-s.webp"
+   },
+   {
+    "id": "brunch-paris16",
+    "categoria": "brunch",
+    "nombre": "Paris 16",
+    "precio": 28000,
+    "descripcion": "Croissants · huevos revueltos · mousse de palta · tartelette citron."
+   },
+   {
+    "id": "brunch-tour-eiffel",
+    "categoria": "brunch",
+    "nombre": "Tour Eiffel",
+    "precio": 30000,
+    "descripcion": "Brioche de jamón y queso + french toast."
+   },
+   {
+    "id": "espresso",
+    "categoria": "cafeteria",
+    "nombre": "Espresso",
+    "precio": 4300
+   },
+   {
+    "id": "espresso-doble",
+    "categoria": "cafeteria",
+    "nombre": "Espresso doble",
+    "precio": 5000
+   },
+   {
+    "id": "espresso-chantilly",
+    "categoria": "cafeteria",
+    "nombre": "Espresso doble con crema chantilly",
+    "precio": 5500
+   },
+   {
+    "id": "lungo",
+    "categoria": "cafeteria",
+    "nombre": "Espresso lungo",
+    "precio": 4600
+   },
+   {
+    "id": "americano",
+    "categoria": "cafeteria",
+    "nombre": "Americano",
+    "precio": 5800
+   },
+   {
+    "id": "cortado",
+    "categoria": "cafeteria",
+    "nombre": "Cortado",
+    "precio": 5200
+   },
+   {
+    "id": "capuccino",
+    "categoria": "cafeteria",
+    "nombre": "Capuccino",
+    "precio": 5900
+   },
+   {
+    "id": "viennois",
+    "categoria": "cafeteria",
+    "nombre": "Café viennois",
+    "precio": 7000,
+    "descripcion": "Espuma de leche y crema chantilly."
+   },
+   {
+    "id": "cafe-con-leche",
+    "categoria": "cafeteria",
+    "nombre": "Café con leche",
+    "precio": 6300
+   },
+   {
+    "id": "moka",
+    "categoria": "cafeteria",
+    "nombre": "Moka",
+    "precio": 7000
+   },
+   {
+    "id": "chocolatada",
+    "categoria": "cafeteria",
+    "nombre": "Chocolatada",
+    "precio": 6500
+   },
+   {
+    "id": "barista",
+    "categoria": "cafeteria",
+    "nombre": "Especial barista",
+    "precio": 7000,
+    "descripcion": "Espresso, naranja y soda."
+   },
+   {
+    "id": "earl-grey",
+    "categoria": "te",
+    "nombre": "Royal Earl Grey",
+    "precio": 7500,
+    "descripcion": "Té negro y azahar."
+   },
+   {
+    "id": "chai-florencia",
+    "categoria": "te",
+    "nombre": "Chai Florencia",
+    "precio": 7500,
+    "descripcion": "Té negro y rosas."
+   },
+   {
+    "id": "english-breakfast",
+    "categoria": "te",
+    "nombre": "English Breakfast",
+    "precio": 7500,
+    "descripcion": "Té negro tradicional."
+   },
+   {
+    "id": "maria",
+    "categoria": "te",
+    "nombre": "María",
+    "precio": 7500,
+    "descripcion": "Caramelo y vainilla."
+   },
+   {
+    "id": "sofia",
+    "categoria": "te",
+    "nombre": "Sofía",
+    "precio": 7500,
+    "descripcion": "Té verde con flores y frutas."
+   },
+   {
+    "id": "matcha-latte",
+    "categoria": "te",
+    "nombre": "Matcha latte",
+    "precio": 7000,
+    "descripcion": "Té verde con espuma de leche."
+   },
+   {
+    "id": "aperol",
+    "categoria": "aperitivos",
+    "nombre": "Aperol spritz",
+    "precio": 12500
+   },
+   {
+    "id": "gin-tonic",
+    "categoria": "aperitivos",
+    "nombre": "Gin & tonic",
+    "precio": 13000
+   },
+   {
+    "id": "campari",
+    "categoria": "aperitivos",
+    "nombre": "Campari orange",
+    "precio": 10500
+   },
+   {
+    "id": "vermut",
+    "categoria": "aperitivos",
+    "nombre": "Vermut & soda",
+    "precio": 9500
+   },
+   {
+    "id": "tinto",
+    "categoria": "aperitivos",
+    "nombre": "Tinto Generosa",
+    "precio": 9800
+   },
+   {
+    "id": "mimosa",
+    "categoria": "aperitivos",
+    "nombre": "Mimosa",
+    "precio": 12000
+   },
+   {
+    "id": "copa-blanco",
+    "categoria": "aperitivos",
+    "nombre": "Copa de vino blanco",
+    "precio": 7500
+   },
+   {
+    "id": "copa-espumante",
+    "categoria": "aperitivos",
+    "nombre": "Copa de espumante",
+    "precio": 13000
+   },
+   {
+    "id": "botella-espumante",
+    "categoria": "aperitivos",
+    "nombre": "Botella de espumante",
+    "precio": 50000
+   },
+   {
+    "id": "jugo-naranja",
+    "categoria": "sin-alcohol",
+    "nombre": "Jugo de naranja",
+    "precio": 5000
+   },
+   {
+    "id": "limonada",
+    "categoria": "sin-alcohol",
+    "nombre": "Limonada clásica",
+    "precio": 5000
+   },
+   {
+    "id": "jarra-limonada",
+    "categoria": "sin-alcohol",
+    "nombre": "Jarra de limonada",
+    "precio": 8500
+   },
+   {
+    "id": "limonada-hibiscus",
+    "categoria": "sin-alcohol",
+    "nombre": "Limonada de hibiscus",
+    "precio": 6500
+   },
+   {
+    "id": "smoothie",
+    "categoria": "sin-alcohol",
+    "nombre": "Smoothie del día",
+    "precio": 8000
+   },
+   {
+    "id": "gaseosas",
+    "categoria": "sin-alcohol",
+    "nombre": "Gaseosas",
+    "precio": 4500,
+    "descripcion": "Coca-Cola, Coca-Cola Zero, Sprite, Sprite Zero y agua tónica."
+   },
+   {
+    "id": "agua-gas",
+    "categoria": "sin-alcohol",
+    "nombre": "Agua con gas",
+    "precio": 4000
+   }
+  ]
+ },
+ "textos": {
+  "tuPedido": "Tu caja Generosa",
+  "verPedido": "Ver mi caja",
+  "carritoVacio": "Tu caja todavía está vacía."
+ }
+}
